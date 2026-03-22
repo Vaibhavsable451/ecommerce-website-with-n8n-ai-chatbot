@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase - E-commerce Website</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+      line-height: 1.5;
+    }
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #60a5fa;
+    }
+    .nav-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-box input {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      width: 240px;
+      outline: none;
+    }
+    .cart-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: white;
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      opacity: 0.95;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: #111827;
+    }
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .filters select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      color: #2563eb;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 6px 0 12px;
+    }
+    .card-body button {
+      width: 100%;
+      padding: 10px;
+      background: #111827;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .card-body button:hover {
+      background: #2563eb;
+    }
+    .cart-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 320px;
+      max-height: 420px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      padding: 16px;
+      display: none;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .cart-panel h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      font-size: 0.95rem;
+    }
+    .cart-total {
+      font-weight: bold;
+      margin-top: 12px;
+      font-size: 1.05rem;
+    }
+    .empty {
+      color: #666;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    .checkout-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px;
+      background: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 50px;
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 18px;
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .search-box input { width: 100%; }
+      .cart-panel {
+        right: 10px;
+        left: 10px;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">ShopEase</div>
+      <div class="nav-right">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search products..." />
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Modern E-commerce Website</h1>
+    <p>Built using HTML, CSS, and JavaScript. Browse products, search items, and add them to cart with a responsive UI.</p>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="filters">
+      <p>Simple front-end e-commerce demo</p>
+      <select id="sortSelect">
+        <option value="default">Sort By</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <div class="cart-panel" id="cartPanel">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+
+  <footer>
+    <p>© 2026 ShopEase. Built with HTML, CSS, and JavaScript.</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Wireless Headphones', price: 1999, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80' },
+      { id: 2, name: 'Smart Watch', price: 2999, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80' },
+      { id: 3, name: 'Running Shoes', price: 2499, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80' },
+      { id: 4, name: 'Backpack', price: 1499, image: 'https://images.unsplash.com/photo-1542291026-4d352b042bca?auto=format&fit=crop&w=800&q=80' },
+      { id: 5, name: 'Laptop', price: 54999, image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80' },
+      { id: 6, name: 'Mobile Phone', price: 18999, image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    let cart = [];
+    let filteredProducts = [...products];
+
+    const productGrid = document.getElementById('productGrid');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+
+    function renderProducts(items) {
+      productGrid.innerHTML = '';
+      items.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <div class="card-body">
+            <h3>${product.name}</h3>
+            <p class="price">₹${product.price.toLocaleString()}</p>
+            <button onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCart();
+    }
+
+    function updateCart() {
+      cartItems.innerHTML = '';
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty">Your cart is empty.</p>';
+      } else {
+        cart.forEach((item, index) => {
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `
+            <span>${item.name}</span>
+            <div>
+              <strong>₹${item.price.toLocaleString()}</strong>
+              <button style="margin-left:8px;border:none;background:#ef4444;color:#fff;padding:4px 8px;border-radius:6px;cursor:pointer;" onclick="removeFromCart(${index})">X</button>
+            </div>
+          `;
+          cartItems.appendChild(div);
+        });
+      }
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartCount.textContent = cart.length;
+      cartTotal.textContent = `Total: ₹${total.toLocaleString()}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function toggleCart() {
+      const panel = document.getElementById('cartPanel');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('Order placed successfully!');
+      cart = [];
+      updateCart();
+      toggleCart();
+    }
+
+    searchInput.addEventListener('input', () => {
+      const value = searchInput.value.toLowerCase();
+      filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(value)
+      );
+      applySort();
+    });
+
+    sortSelect.addEventListener('change', applySort);
+
+    function applySort() {
+      const sortValue = sortSelect.value;
+      let sorted = [...filteredProducts];
+      if (sortValue === 'low-high') sorted.sort((a, b) => a.price - b.price);
+      if (sortValue === 'high-low') sorted.sort((a, b) => b.price - a.price);
+      renderProducts(sorted);
+    }
+
+    renderProducts(products);
+    updateCart();
+  </script>
+</body>
+</html>
